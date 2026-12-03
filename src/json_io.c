@@ -600,7 +600,7 @@ static bool json_serialize_database_metadata(JsonSerializeState* state, Database
     // Version
     if (!json_serialize_indent(state)) return false;
     if (!json_serialize_append(state, "\"version\": \"", 12)) return false;
-    if (!json_serialize_append(state, LUMINIX_VERSION_STRING, strlen(LUMINIX_VERSION_STRING))) return false;
+    if (!json_serialize_append(state, LUMIKERNX_VERSION_STRING, strlen(LUMIKERNX_VERSION_STRING))) return false;
     if (!json_serialize_append(state, "\",\n", 3)) return false;
     
     // Creation time

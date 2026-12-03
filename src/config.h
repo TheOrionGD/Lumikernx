@@ -262,12 +262,12 @@ typedef enum {
 #define CONCAT3(a, b, c) a##b##c
 
 // ==================== VERSION INFORMATION ====================
-#define LUMINIX_VERSION_MAJOR 1
-#define LUMINIX_VERSION_MINOR 0
-#define LUMINIX_VERSION_PATCH 0
-#define LUMINIX_VERSION_STRING TOSTRING(LUMINIX_VERSION_MAJOR) "." \
-                               TOSTRING(LUMINIX_VERSION_MINOR) "." \
-                               TOSTRING(LUMINIX_VERSION_PATCH)
+#define LUMIKERNX_VERSION_MAJOR 1
+#define LUMIKERNX_VERSION_MINOR 0
+#define LUMIKERNX_VERSION_PATCH 0
+#define LUMIKERNX_VERSION_STRING TOSTRING(LUMIKERNX_VERSION_MAJOR) "." \
+                               TOSTRING(LUMIKERNX_VERSION_MINOR) "." \
+                               TOSTRING(LUMIKERNX_VERSION_PATCH)
 
 // ==================== FEATURE FLAGS ====================
 #define FEATURE_INDEXING 1

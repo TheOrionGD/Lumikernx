@@ -1,4 +1,4 @@
-Write-Output "Building Luminix..."
+Write-Output "Building Lumikernx..."
 
 # Core files that should compile
 $files = @(
@@ -18,7 +18,7 @@ $files = @(
 )
 
 # Compile with minimal warnings
-D:\MinGW-w64\mingw32\bin\gcc.exe -I./src $files -o luminix.exe -lm
+D:\MinGW-w64\mingw32\bin\gcc.exe -I./src $files -o lumikernx.exe -lm
 
 if ($LASTEXITCODE -eq 0) {
     Write-Output "Build successful!"
@@ -27,7 +27,7 @@ if ($LASTEXITCODE -eq 0) {
     Write-Output "Trying with reduced warnings..."
     
     # Try with fewer warnings
-    D:\MinGW-w64\mingw32\bin\gcc.exe -I./src -w $files -o luminix.exe -lm
+    D:\MinGW-w64\mingw32\bin\gcc.exe -I./src -w $files -o lumikernx.exe -lm
     if ($LASTEXITCODE -eq 0) {
         Write-Output "Build successful with warnings suppressed!"
     } else {

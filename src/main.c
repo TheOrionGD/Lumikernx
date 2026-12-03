@@ -241,7 +241,7 @@ void print_prompt() {
     if (g_database) {
         printf("\n\033[1;32m%s>\033[0m ", get_database_name(g_database));
     } else {
-        printf("\n\033[1;33mluminix>\033[0m ");
+        printf("\n\033[1;33mlumikernx>\033[0m ");
     }
     fflush(stdout);
 }
@@ -2158,7 +2158,7 @@ void import_config_interactive() {
 // ==================== HELP SYSTEM ====================
 void show_help_topic(const char* topic) {
     if (!topic || strcmp(topic, "general") == 0) {
-        printf("\nLuminix Database Help\n");
+        printf("\nLumikernx Database Help\n");
         printf("=====================\n");
         printf("Available topics:\n");
         printf("  sql         - SQL query syntax\n");
@@ -2215,7 +2215,7 @@ void show_help_topic(const char* topic) {
 }
 
 void interactive_tutorial() {
-    printf("\nLuminix Interactive Tutorial\n");
+    printf("\nLumikernx Interactive Tutorial\n");
     printf("=============================\n");
     
     printf("\nStep 1: Creating a database\n");
@@ -2251,9 +2251,9 @@ void show_examples() {
     
     printf("\n1. Basic CRUD Operations:\n");
     printf("   CREATE TABLE users (id INT, name STRING, email STRING)\n");
-    printf("   INSERT INTO users VALUES (1, 'OrionGD', 'oriongd@luminix.com')\n");
+    printf("   INSERT INTO users VALUES (1, 'OrionGD', 'oriongd@lumikernx.com')\n");
     printf("   SELECT * FROM users WHERE id = 1\n");
-    printf("   UPDATE users SET email = 'oriongd@luminix.com' WHERE id = 1\n");
+    printf("   UPDATE users SET email = 'oriongd@lumikernx.com' WHERE id = 1\n");
     printf("   DELETE FROM users WHERE id = 1\n");
     
     printf("\n2. Indexing:\n");
@@ -2276,7 +2276,7 @@ void show_examples() {
 }
 
 void show_cheat_sheet() {
-    printf("\nLuminix Cheat Sheet\n");
+    printf("\nLumikernx Cheat Sheet\n");
     printf("===================\n");
     
     printf("\nSQL Quick Reference:\n");
@@ -2431,7 +2431,7 @@ void print_banner() {
     printf("\033[0m");  // Reset color
     printf("\n");
     printf("          In-Memory JSON Database\n");
-    printf("                  Version: %s\n", LUMINIX_VERSION_STRING);
+    printf("                  Version: %s\n", LUMIKERNX_VERSION_STRING);
     printf("========================================================\n\n");
 }
 
@@ -2520,7 +2520,7 @@ void print_help_menu() {
     printf("3. Interactive Tutorial         4. Examples\n");
     printf("5. Cheat Sheet                  6. FAQ\n");
     printf("7. Troubleshooting              8. Advanced Topics\n");
-    printf("9. About Luminix                0. Back to Main Menu\n");
+    printf("9. About Lumikernx                0. Back to Main Menu\n");
     printf("════════════════════════════════════════════════════════\n");
 }
 
@@ -2536,7 +2536,7 @@ void print_tools_menu() {
 }
 
 void print_welcome() {
-    printf("\nWelcome to Luminix Database Management System!\n");
+    printf("\nWelcome to Lumikernx Database Management System!\n");
     printf("Type 'help' for assistance or 'tutorial' for a guided tour.\n");
     printf("Use menu numbers or shortcut commands (\\q, \\t, etc.)\n\n");
 }
@@ -2928,12 +2928,12 @@ void handle_help() {
                 printf("• Security configuration\n");
                 break;
             case 9:
-                printf("\nAbout Luminix\n");
+                printf("\nAbout Lumikernx\n");
                 printf("=============\n");
-                printf("Version: %s\n", LUMINIX_VERSION_STRING);
-                printf("Author: Luminix Development Team\n");
+                printf("Version: %s\n", LUMIKERNX_VERSION_STRING);
+                printf("Author: Lumikernx Development Team\n");
                 printf("License: MIT\n");
-                printf("Website: https://github.com/luminix/db\n");
+                printf("Website: https://github.com/lumikernx/db\n");
                 printf("\nAn in-memory JSON database\n");
                 printf("built in C for high performance applications.\n");
                 break;
@@ -3108,7 +3108,7 @@ int main(int argc, char* argv[]) {
             printf("  --batch, -b      Batch mode (no interactive shell)\n");
             return 0;
         } else if (strcmp(argv[i], "--version") == 0 || strcmp(argv[i], "-v") == 0) {
-            printf("Luminix Database %s\n", LUMINIX_VERSION_STRING);
+            printf("Lumikernx Database %s\n", LUMIKERNX_VERSION_STRING);
             return 0;
         } else if (strcmp(argv[i], "--database") == 0 || strcmp(argv[i], "-d") == 0) {
             if (i + 1 < argc) {
@@ -3241,7 +3241,7 @@ int main(int argc, char* argv[]) {
     
     // Cleanup before exit
     cleanup();
-    printf("\nThank you for using Luminix Database!\n");
+    printf("\nThank you for using Lumikernx Database!\n");
     
     return 0;
 }

@@ -21,7 +21,7 @@ static int starts_with_case(const char* str, const char* prefix) {
 }
 
 void cli_init(void) {
-    printf("Luminix CLI Initialized. Type 'help' for available commands.\n");
+    printf("Lumikernx CLI Initialized. Type 'help' for available commands.\n");
 }
 
 void cli_handle_command(const char* command) {
@@ -75,7 +75,7 @@ void cli_handle_command(const char* command) {
 void cli_run(void) {
     char input[256];
     
-    printf("Luminix Database CLI (Type 'exit' to quit)\n");
+    printf("Lumikernx Database CLI (Type 'exit' to quit)\n");
     
     while (1) {
         printf("> ");

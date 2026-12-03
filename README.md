@@ -9,7 +9,7 @@
  |______\__,_|_| |_| |_|_|_| |_|_/_/\_\   |_____\___/|_|\___|_| |_| |_|
 </pre>
 
-# Luminix Experience Platform
+# Lumikernx Experience Platform
 
 **Next-Generation Embedded Database and JSON I/O Engine**
 
@@ -30,7 +30,7 @@
 ## 📖 Developer Story
 
 ### Why We Built It
-Luminix Experience Platform started as a personal curiosity-driven initiative as a team project. We realized that many modern databases come with significant overhead, demanding substantial memory and CPU resources just to run the runtime environment. For resource-constrained environments, IoT edge devices, or highly optimized backend microservices, developers often face a difficult trade-off between performance and features. We wanted to build a system that offered the speed of raw C memory manipulation combined with the structured robustness of a modern RDBMS and a Document Store. Luminix was born from the desire to eliminate bloat, minimize latencies, and provide an engine where every CPU cycle counts. 
+Lumikernx Experience Platform started as a personal curiosity-driven initiative as a team project. We realized that many modern databases come with significant overhead, demanding substantial memory and CPU resources just to run the runtime environment. For resource-constrained environments, IoT edge devices, or highly optimized backend microservices, developers often face a difficult trade-off between performance and features. We wanted to build a system that offered the speed of raw C memory manipulation combined with the structured robustness of a modern RDBMS and a Document Store. Lumikernx was born from the desire to eliminate bloat, minimize latencies, and provide an engine where every CPU cycle counts. 
 
 ### Who We Are
 **Team: godfrey, harihar, hariprakash.**
@@ -55,13 +55,13 @@ We strictly adhered to the C99 standard to guarantee maximum portability. We imp
 
 ### Future Roadmap
 - Implementation of a distributed consensus protocol (Raft) for high availability across nodes.
-- A WebAssembly (Wasm) build for in-browser database execution, allowing Luminix to run locally inside Edge/Chrome.
+- A WebAssembly (Wasm) build for in-browser database execution, allowing Lumikernx to run locally inside Edge/Chrome.
 - Advanced vectorized query execution for analytical (OLAP) workloads.
 - Bindings for Python, Node.js, and Go, allowing modern scripting languages to leverage the C core.
 - Spatial indexing (R-Trees) for geographic data processing.
 
 ### Developer Message
-To fellow developers: Luminix is an invitation to explore the raw power of system programming. We invite you to dive into the codebase, test its limits, report bugs, and help us redefine what an embedded database can achieve. 
+To fellow developers: Lumikernx is an invitation to explore the raw power of system programming. We invite you to dive into the codebase, test its limits, report bugs, and help us redefine what an embedded database can achieve. 
 
 ---
 
@@ -96,19 +96,19 @@ To fellow developers: Luminix is an invitation to explore the raw power of syste
 
 ## 🔍 Project Overview
 
-**Project Name**: Luminix Experience Platform  
+**Project Name**: Lumikernx Experience Platform  
 **Project Type**: Embedded Database System / Backend Data Engine  
 **Industry Domain**: Data Storage, IoT Edge Computing, High-Performance Microservices  
 **Target Audience**: Systems Engineers, Backend Developers, IoT Architects, Database Researchers  
 **Primary Purpose**: To provide a lightweight, blazingly fast, and ACID-compliant embedded database with native JSON document support, eliminating the overhead associated with large-scale commercial database runtimes.
 
-Luminix bridges the gap between Relational Database Management Systems (RDBMS) and NoSQL Document Stores. By providing robust schema definitions via C-struct mapping while simultaneously supporting unstructured JSON documents, it serves as a versatile engine for polyglot persistence requirements. 
+Lumikernx bridges the gap between Relational Database Management Systems (RDBMS) and NoSQL Document Stores. By providing robust schema definitions via C-struct mapping while simultaneously supporting unstructured JSON documents, it serves as a versatile engine for polyglot persistence requirements. 
 
 ---
 
 ## 💻 Technology Stack
 
-Luminix is built on a foundation of performance and portability.
+Lumikernx is built on a foundation of performance and portability.
 
 - **Core Engine**: C99 (ANSI C) for maximum performance, deterministic memory footprint, and high portability.
 - **Compiler Support**: GCC (MinGW-w64 on Windows), Clang, MSVC.
@@ -119,13 +119,13 @@ Luminix is built on a foundation of performance and portability.
 - **Build System**: GNU Make, PowerShell scripts.
 - **CLI**: Interactive CLI shell built in C (`cli.c`).
 
-*(Luminix utilizes zero external heavy dependencies. There is no bloated runtime, JVM, or GC. Just pure, standalone execution.)*
+*(Lumikernx utilizes zero external heavy dependencies. There is no bloated runtime, JVM, or GC. Just pure, standalone execution.)*
 
 ---
 
 ## 🏗️ Architecture & Design
 
-The Luminix Experience Platform is designed as a modular, monolithic kernel, built for high concurrency.
+The Lumikernx Experience Platform is designed as a modular, monolithic kernel, built for high concurrency.
 
 ### High-Level System Architecture
 
@@ -190,10 +190,10 @@ sequenceDiagram
 
 ## 💿 Storage Engine Internals
 
-Understanding the underlying storage engine is crucial for performance tuning. Luminix uses a slotted-page architecture.
+Understanding the underlying storage engine is crucial for performance tuning. Lumikernx uses a slotted-page architecture.
 
 ### Page Layout
-Luminix splits data files into fixed-size chunks called **Pages** (default is 8KB, configurable up to 64KB).
+Lumikernx splits data files into fixed-size chunks called **Pages** (default is 8KB, configurable up to 64KB).
 Each Page consists of:
 1. **Page Header** (64 bytes): Contains LSN, Page ID, Free Space Pointer, Tuple Count, and checksums.
 2. **Tuple Directory** (Variable): An array of pointers (offsets) pointing to the tuples stored in the page.
@@ -215,14 +215,14 @@ We implement ARIES (Algorithm for Recovery and Isolation Exploiting Semantics).
 ## ⭐ Core Features Deep Dive
 
 ### 1. Robust Transaction Management (ACID)
-Luminix employs a rigorous Transaction Manager (`transaction.c`) that ensures ACID properties.
+Lumikernx employs a rigorous Transaction Manager (`transaction.c`) that ensures ACID properties.
 - **Atomicity**: System crashes during a multi-row insert will result in a complete rollback upon recovery via the WAL.
 - **Consistency**: Database constraints (types, unique indexes, foreign keys) are strictly enforced prior to tuple insertion.
-- **Isolation**: Utilizing a Lock Manager, Luminix supports Read Committed and Serializable isolation levels, preventing dirty reads and phantom reads.
+- **Isolation**: Utilizing a Lock Manager, Lumikernx supports Read Committed and Serializable isolation levels, preventing dirty reads and phantom reads.
 - **Durability**: By default, commits trigger an `fsync()`, ensuring data survives immediate power loss.
 
 ### 2. Zero-Copy JSON Document I/O
-The `json_io.c` subsystem allows for storing and querying deeply nested JSON objects natively. Instead of parsing the entire JSON string into memory trees (like standard libraries do), Luminix uses a custom lexer that tokenizes the JSON on the fly, storing it in a proprietary compressed binary format on disk (BSON-like). This allows the query engine to extract specific fields `document.user.profile.age` without deserializing the entire document.
+The `json_io.c` subsystem allows for storing and querying deeply nested JSON objects natively. Instead of parsing the entire JSON string into memory trees (like standard libraries do), Lumikernx uses a custom lexer that tokenizes the JSON on the fly, storing it in a proprietary compressed binary format on disk (BSON-like). This allows the query engine to extract specific fields `document.user.profile.age` without deserializing the entire document.
 
 ### 3. High-Speed Configurable Indexing
 Configurable indexing structures (`index.c`) adapt to the workload dynamically. Developers can specify `CREATE INDEX idx_name ON table USING hash (col);` to override the default B-Tree implementation.
@@ -243,7 +243,7 @@ The `security.c` module manages users and roles. Privileges can be granted at th
 The repository is structured to separate concerns entirely, allowing developers to read and understand the C code module by module.
 
 ```text
-Luminix-ExperiencePlatform/
+Lumikernx/
 │
 ├── src/                      # Core C Source Files
 │   ├── main.c                # Entry point, daemon management, CLI bootstrap
@@ -260,7 +260,7 @@ Luminix-ExperiencePlatform/
 │   ├── backup.c / .h         # Snapshot logic, continuous archiving
 │   ├── utils.c / .h          # String manipulation, logging, hashing, time utilities
 │   ├── types.h               # Forward declarations and basic generic types
-│   ├── luminix_types.h       # Advanced system types, Error Codes, limits
+│   ├── lumikernx_types.h       # Advanced system types, Error Codes, limits
 │   ├── config.h              # Compile-time engine configuration macros
 │   └── common.h              # Shared standard library includes and global macros
 │
@@ -289,8 +289,8 @@ Ensure you have the following installed based on your operating system:
 Clone the repository to your local machine:
 
 ```bash
-git clone https://github.com/TheOrionGD/Luminix-ExperiencePlatform.git
-cd Luminix-ExperiencePlatform
+git clone https://github.com/TheOrionGD/Lumikernx.git
+cd Lumikernx
 ```
 
 **For Linux / macOS / Windows with MinGW**:
@@ -302,7 +302,7 @@ make all
 # gcc -I./include -I./src -O3 -Wall -Wextra -c src/main.c -o src/main.o
 # gcc -I./include -I./src -O3 -Wall -Wextra -c src/database.c -o src/database.o
 # ...
-# gcc src/main.o src/database.o ... -o luminix.exe
+# gcc src/main.o src/database.o ... -o lumikernx.exe
 ```
 
 **For Windows via PowerShell**:
@@ -313,19 +313,19 @@ make all
 
 ### Running the Engine
 
-You can start Luminix in two primary modes:
+You can start Lumikernx in two primary modes:
 
 **1. Interactive CLI Mode**
 This mode opens a shell where you can execute queries directly.
 ```bash
-./luminix.exe
+./lumikernx.exe
 ```
-*Prompt will appear as:* `luminix> `
+*Prompt will appear as:* `lumikernx> `
 
 **2. Daemon (Background Server) Mode**
 This mode starts the TCP listener and accepts network connections from applications.
 ```bash
-./luminix.exe --daemon --port 8080 --data-dir ./luminix_data --config ./luminix.conf
+./lumikernx.exe --daemon --port 8080 --data-dir ./lumikernx_data --config ./lumikernx.conf
 ```
 
 ### Docker Deployment
@@ -340,22 +340,22 @@ RUN make all
 
 FROM alpine:latest
 WORKDIR /app
-COPY --from=builder /app/luminix.exe .
+COPY --from=builder /app/lumikernx.exe .
 EXPOSE 8080
-CMD ["./luminix.exe", "--daemon", "--port", "8080"]
+CMD ["./lumikernx.exe", "--daemon", "--port", "8080"]
 ```
 
 Build and run:
 ```bash
-docker build -t luminix-engine .
-docker run -d -p 8080:8080 -v /my/host/data:/app/data luminix-engine
+docker build -t lumikernx-engine .
+docker run -d -p 8080:8080 -v /my/host/data:/app/data lumikernx-engine
 ```
 
 ---
 
 ## ⚙️ Configuration Reference
 
-Luminix reads a `luminix.conf` file at startup. If omitted, default values are used. Below is an exhaustive list of configuration parameters.
+Lumikernx reads a `lumikernx.conf` file at startup. If omitted, default values are used. Below is an exhaustive list of configuration parameters.
 
 ### `[storage]`
 - **`data_directory`**: (String) Path to store database files. Default: `./data`
@@ -387,7 +387,7 @@ Luminix reads a `luminix.conf` file at startup. If omitted, default values are u
 
 ## 🖥️ C API Documentation
 
-Luminix can be embedded directly into other C/C++ applications, bypassing the network stack entirely for microsecond latency.
+Lumikernx can be embedded directly into other C/C++ applications, bypassing the network stack entirely for microsecond latency.
 
 ### Core Lifecycle Methods
 
@@ -396,9 +396,9 @@ Luminix can be embedded directly into other C/C++ applications, bypassing the ne
 #include "database.h"
 
 // Initialize database instance. Mode can be DB_MODE_RW or DB_MODE_RO (Read Only)
-Database* db = db_init("./luminix_data", DB_MODE_RW);
+Database* db = db_init("./lumikernx_data", DB_MODE_RW);
 if (db == NULL) {
-    fprintf(stderr, "Failed to initialize Luminix engine.\n");
+    fprintf(stderr, "Failed to initialize Lumikernx engine.\n");
     exit(1);
 }
 ```
@@ -453,7 +453,7 @@ db_close(db); // Flushes all pending writes and cleanly unmounts files
 
 ## 🌐 Network API Documentation
 
-When running in Daemon mode, Luminix accepts raw TCP connections passing JSON payloads. This makes it trivial to write drivers in Python, Node.js, Rust, etc.
+When running in Daemon mode, Lumikernx accepts raw TCP connections passing JSON payloads. This makes it trivial to write drivers in Python, Node.js, Rust, etc.
 
 ### Authentication Endpoint
 Before executing queries on a secured server, you must authenticate.
@@ -471,7 +471,7 @@ Before executing queries on a secured server, you must authenticate.
 ```json
 {
   "status": "success",
-  "auth_token": "luminix_tk_9876543210abcdef",
+  "auth_token": "lumikernx_tk_9876543210abcdef",
   "expires_in": 3600
 }
 ```
@@ -482,7 +482,7 @@ Before executing queries on a secured server, you must authenticate.
 ```json
 {
   "action": "query",
-  "auth_token": "luminix_tk_9876543210abcdef",
+  "auth_token": "lumikernx_tk_9876543210abcdef",
   "query": "INSERT INTO system_logs (level, message, metadata) VALUES ('ERROR', 'Timeout occurred', '{\"retry\": true, \"count\": 3}')"
 }
 ```
@@ -521,7 +521,7 @@ client.on('data', (data) => {
 
 ## 📊 Data Types Mapping
 
-Luminix strongly types data to optimize memory layouts.
+Lumikernx strongly types data to optimize memory layouts.
 
 | SQL Type | Internal C Type | Size (Bytes) | Description |
 |---|---|---|---|
@@ -538,7 +538,7 @@ Luminix strongly types data to optimize memory layouts.
 
 ## 📝 Query Language Syntax
 
-Luminix uses a subset of standard SQL combined with document-querying notation.
+Lumikernx uses a subset of standard SQL combined with document-querying notation.
 
 ### Data Definition Language (DDL)
 ```sql
@@ -572,7 +572,7 @@ SELECT preferences.theme FROM users WHERE preferences.notifications = true;
 
 ## 🔐 Security and Privacy
 
-Security is a first-class citizen in Luminix. We implement defenses at multiple layers to ensure your data remains protected from unauthorized access or memory-based exploits.
+Security is a first-class citizen in Lumikernx. We implement defenses at multiple layers to ensure your data remains protected from unauthorized access or memory-based exploits.
 
 ### 1. Data at Rest Encryption
 The storage engine supports transparent page-level encryption using AES-256-GCM. When `encryption_at_rest` is enabled, all data written to disk (including the WAL) is encrypted. Data is only decrypted inside the volatile Buffer Pool memory. If the physical server is compromised or hard drives are stolen, the data remains unreadable.
@@ -585,8 +585,8 @@ User permissions are strictly enforced at the query parsing layer (`security.c`)
 - **Table-Level Restrictions**: Users can be restricted to specific tables.
 
 ### 3. Memory Safety Protocols
-Buffer overflows and memory leaks are common vectors in C applications. Luminix mitigates this by:
-- Utilizing strict bounds checking defined in `luminix_types.h` (e.g., `MAX_STRING_LEN`).
+Buffer overflows and memory leaks are common vectors in C applications. Lumikernx mitigates this by:
+- Utilizing strict bounds checking defined in `lumikernx_types.h` (e.g., `MAX_STRING_LEN`).
 - A custom memory arena that zeroes out memory (`memset(ptr, 0, size)`) upon release to prevent data remanence and heap snooping.
 - Eliminating standard library functions prone to overflows (e.g., `strcpy`, `sprintf`), replacing them with secure bounds-checked equivalents (`strncpy`, `snprintf`).
 
@@ -594,16 +594,16 @@ Buffer overflows and memory leaks are common vectors in C applications. Luminix 
 
 ## 📈 Scalability Considerations
 
-Luminix is designed to scale vertically on multi-core systems.
+Lumikernx is designed to scale vertically on multi-core systems.
 
 ### Concurrency Model
-Luminix uses a thread-per-connection model managed by a dynamic thread pool (`threading.h`). Locks are extremely granular. Instead of locking an entire table during a write, Luminix acquires locks at the **Page Level** or **Row Level**, minimizing contention between threads.
+Lumikernx uses a thread-per-connection model managed by a dynamic thread pool (`threading.h`). Locks are extremely granular. Instead of locking an entire table during a write, Lumikernx acquires locks at the **Page Level** or **Row Level**, minimizing contention between threads.
 
 ### MVCC (Multi-Version Concurrency Control)
-To maximize read throughput, Luminix implements MVCC. When a row is updated, a new version of the row is created rather than overwriting the old one immediately. This means that **Read queries do not block Write operations, and Write operations do not block Read operations**.
+To maximize read throughput, Lumikernx implements MVCC. When a row is updated, a new version of the row is created rather than overwriting the old one immediately. This means that **Read queries do not block Write operations, and Write operations do not block Read operations**.
 
 ### Theoretical Limits
-Because of its C99 architecture and pointer math optimizations, the theoretical limits of Luminix on a 64-bit architecture are massive:
+Because of its C99 architecture and pointer math optimizations, the theoretical limits of Lumikernx on a 64-bit architecture are massive:
 - **Maximum Database Size**: 64 Exabytes (Assuming 64-bit page pointers and 8KB pages).
 - **Maximum Table Size**: 4 Terabytes per table file.
 - **Maximum Concurrent Connections**: Bound entirely by the Operating System's file descriptor limits (e.g., `ulimit -n` on Linux).
@@ -613,9 +613,9 @@ Because of its C99 architecture and pointer math optimizations, the theoretical 
 
 ## 🚀 Performance Tuning Guide
 
-To get the absolute maximum performance out of Luminix:
+To get the absolute maximum performance out of Lumikernx:
 
-1. **Buffer Pool Sizing**: Set `cache_size_mb` in `luminix.conf` to approximately 75% of your available system RAM. This ensures that the majority of reads hit memory instead of the disk.
+1. **Buffer Pool Sizing**: Set `cache_size_mb` in `lumikernx.conf` to approximately 75% of your available system RAM. This ensures that the majority of reads hit memory instead of the disk.
 2. **WAL Synchronization**: If you are running a cache layer where immediate durability is not critical, set `sync_on_commit = false`. This dramatically increases write throughput (from ~2,000 TPS to >100,000 TPS) by batching fsync operations.
 3. **Index Selection**: 
    - Use `hash` indexes for columns that only require exact matches (e.g., UUIDs, Session IDs).
@@ -626,30 +626,30 @@ To get the absolute maximum performance out of Luminix:
 
 ## 📦 Backup and Restore
 
-Luminix supports hot backups without taking the database offline.
+Lumikernx supports hot backups without taking the database offline.
 
 ### Create a Logical Dump
 Creates a `.sql` file containing all schemas and insert statements.
 ```bash
-./luminix.exe --dump ./backup_file.sql
+./lumikernx.exe --dump ./backup_file.sql
 ```
 
 ### Physical Snapshot
 Copies the raw binary data files safely using the WAL to ensure consistency.
 ```bash
-./luminix.exe --snapshot ./snapshots/2026-06-06
+./lumikernx.exe --snapshot ./snapshots/2026-06-06
 ```
 
 ### Restore Database
 ```bash
-./luminix.exe --restore ./snapshots/2026-06-06
+./lumikernx.exe --restore ./snapshots/2026-06-06
 ```
 
 ---
 
 ## 💻 Hardware Requirements
 
-Luminix is extremely lightweight. It can run on high-performance servers or tiny IoT edge devices.
+Lumikernx is extremely lightweight. It can run on high-performance servers or tiny IoT edge devices.
 
 **Minimum (IoT / Edge)**:
 - CPU: Single-core ARM Cortex-M or x86 (100 MHz)
@@ -670,10 +670,10 @@ Luminix is extremely lightweight. It can run on high-performance servers or tiny
 
 ## 🔄 CI/CD Integration
 
-You can integrate Luminix into your automated pipelines. Example GitHub Actions workflow (`.github/workflows/c-cpp.yml`):
+You can integrate Lumikernx into your automated pipelines. Example GitHub Actions workflow (`.github/workflows/c-cpp.yml`):
 
 ```yaml
-name: Build and Test Luminix
+name: Build and Test Lumikernx
 on: [push, pull_request]
 
 jobs:
@@ -688,7 +688,7 @@ jobs:
     - name: Run Unit Tests
       run: make test
     - name: Memory Leak Check
-      run: valgrind --leak-check=full --error-exitcode=1 ./luminix.exe --test-suite
+      run: valgrind --leak-check=full --error-exitcode=1 ./lumikernx.exe --test-suite
 ```
 
 ---
@@ -716,7 +716,7 @@ When calling the C API or Network API, errors map to specific conditions.
 
 ## 🧪 Testing Documentation
 
-Quality assurance is integral to the Luminix development lifecycle. We refuse to compromise on data integrity.
+Quality assurance is integral to the Lumikernx development lifecycle. We refuse to compromise on data integrity.
 
 ### Unit Testing
 We use a custom lightweight C testing framework located in `test.i` and `test.s`. 
@@ -738,7 +738,7 @@ We employ `AFL++` (American Fuzzy Lop) to fuzz the query parser (`parser.c`) and
 ### Memory Leak Checking
 All code merged into the `main` branch must pass `valgrind` without a single byte of leaked memory.
 ```bash
-valgrind --leak-check=full ./luminix.exe --test-suite
+valgrind --leak-check=full ./lumikernx.exe --test-suite
 ```
 
 ---
@@ -765,12 +765,12 @@ valgrind --leak-check=full ./luminix.exe --test-suite
 **4. `ERROR_CORRUPT (10)` on Startup**
 - **Symptoms**: The engine refuses to start and logs a corruption error.
 - **Cause**: The state files or WAL were tampered with externally, a disk failure occurred, or bit-rot affected the checksums.
-- **Resolution**: Luminix will automatically attempt WAL recovery. If that fails, you must restore from the latest snapshot using the backup tool: `./luminix.exe --restore /path/to/backup`.
+- **Resolution**: Lumikernx will automatically attempt WAL recovery. If that fails, you must restore from the latest snapshot using the backup tool: `./lumikernx.exe --restore /path/to/backup`.
 
 **5. High CPU Usage during JSON Ingestion**
 - **Symptoms**: CPU spikes to 100% when inserting JSON documents.
 - **Cause**: The JSON documents are too deeply nested, exceeding the parser's optimal stack depth, causing it to fallback to heap-based recursive parsing.
-- **Resolution**: Flatten your JSON structures where possible, or increase `max_json_depth` in `luminix.conf`.
+- **Resolution**: Flatten your JSON structures where possible, or increase `max_json_depth` in `lumikernx.conf`.
 
 ---
 
@@ -797,7 +797,7 @@ Please note that this project is released with a Contributor Code of Conduct. By
 
 ## 📜 Licensing
 
-Luminix Experience Platform is released under the **MIT License**.
+Lumikernx Experience Platform is released under the **MIT License**.
 
 You are free to use, modify, distribute, and commercialize this software, provided you include the original copyright notice.
 
@@ -805,14 +805,14 @@ You are free to use, modify, distribute, and commercialize this software, provid
 
 ## ❓ FAQs
 
-**Q: Is Luminix a replacement for PostgreSQL or MySQL?**
-A: No. Luminix is designed for embedded environments, edge devices, or highly specialized microservices where installing a full RDBMS is overkill. It lacks advanced features like materialized views, stored procedures, or window functions. It excels in low-latency, zero-dependency environments.
+**Q: Is Lumikernx a replacement for PostgreSQL or MySQL?**
+A: No. Lumikernx is designed for embedded environments, edge devices, or highly specialized microservices where installing a full RDBMS is overkill. It lacks advanced features like materialized views, stored procedures, or window functions. It excels in low-latency, zero-dependency environments.
 
 **Q: How does it handle unstructured data?**
 A: Through the `json_io` subsystem, you can store native JSON blobs. You can query these blobs using dot-notation within the SQL-like query language (e.g., `SELECT metadata.user.id FROM logs`).
 
 **Q: Does it support clustering or High Availability?**
-A: Currently, Luminix operates as a single-node embedded system. Distributed consensus (Raft protocol implementation) is planned for the Future Roadmap. For now, you must manage replication at the application layer.
+A: Currently, Lumikernx operates as a single-node embedded system. Distributed consensus (Raft protocol implementation) is planned for the Future Roadmap. For now, you must manage replication at the application layer.
 
 **Q: Can I use it in production?**
 A: While highly optimized, it is currently in active development. We recommend rigorous testing against your specific workload before deploying to mission-critical production environments.
@@ -821,9 +821,9 @@ A: While highly optimized, it is currently in active development. We recommend r
 A: Thanks to the Write-Ahead Log (WAL), incomplete transactions will be rolled back upon server restart. Committed transactions that hit the WAL before the crash will be successfully replayed and persisted.
 
 **Q: Why use C instead of Rust or C++?**
-A: We wanted to build an engine with zero hidden abstractions. C provides the ultimate control over memory layout, deterministic execution paths, and compiler optimizations. It also allows Luminix to be compiled for incredibly obscure IoT architectures where Rust/C++ toolchains might not be available or mature.
+A: We wanted to build an engine with zero hidden abstractions. C provides the ultimate control over memory layout, deterministic execution paths, and compiler optimizations. It also allows Lumikernx to be compiled for incredibly obscure IoT architectures where Rust/C++ toolchains might not be available or mature.
 
-**Q: Can I write plugins for Luminix?**
+**Q: Can I write plugins for Lumikernx?**
 A: Not dynamically via shared libraries (yet). To add custom functions, you must modify the source code and recompile.
 
 **Q: Is there a graphical user interface (GUI)?**
@@ -836,4 +836,4 @@ A: We currently support simple `ALTER TABLE` statements for adding columns. More
 A: The hard limit is defined by the page size and overflow chaining mechanism, but practically, JSON documents up to 16MB are extremely performant. 
 
 ---
-*Luminix Team. INNOVATE BUILD IMPACT*
+*Lumikernx Team. INNOVATE BUILD IMPACT*

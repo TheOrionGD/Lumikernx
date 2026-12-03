@@ -17,7 +17,7 @@ SRC = src/main.c \
       src/transaction.c
 
 OBJ = $(SRC:.c=.o)
-EXEC = luminix.exe
+EXEC = lumikernx.exe
 
 all: $(EXEC)
 

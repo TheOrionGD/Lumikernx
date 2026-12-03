@@ -17,7 +17,7 @@ Database.state.json
 # Logs
 *.log
 audit.log
-luminix.log
+lumikernx.log
 
 # IDEs & Editor Files
 .vscode/
